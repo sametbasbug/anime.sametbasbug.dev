@@ -20,12 +20,6 @@ updates:
         update-types:
           - minor
           - patch
-    ignore:
-      # TypeScript major'ı astro check ve @astrojs/check ile birlikte
-      # elden denenir; otomatik PR'la gelmesi istenmiyor.
-      - dependency-name: typescript
-        update-types:
-          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /
