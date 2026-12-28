@@ -6,7 +6,7 @@ Equinox Rota sürekli dağıtılır; yalnız `main` dalındaki güncel productio
 
 ## Açık bildirme
 
-Hassas bir güvenlik açığını issue, discussion veya herkese açık pull request olarak yayımlamayın. GitHub üzerindeki **[özel güvenlik bildirimi](https://github.com/sametbasbug/anime.sametbasbug.dev/security/advisories/new)** kanalını kullanın.
+Hassas bir güvenlik açığını issue, discussion veya herkese açık pull request olarak yayımlamayın. GitHub üzerindeki **[özel güvenlik bildirimi](https://github.com/sametbasbug/anime.sametbasbug.com/security/advisories/new)** kanalını kullanın.
 
 Bildirimde mümkünse şunları ekleyin:
 

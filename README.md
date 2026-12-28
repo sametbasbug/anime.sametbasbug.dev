@@ -2,9 +2,9 @@
 
 > Rota by Equinox — anime yolculuğunun Türkçe kaydı.
 
-[![CI](https://github.com/sametbasbug/anime.sametbasbug.dev/actions/workflows/ci.yml/badge.svg)](https://github.com/sametbasbug/anime.sametbasbug.dev/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/sametbasbug/anime.sametbasbug.dev/actions/workflows/codeql.yml/badge.svg)](https://github.com/sametbasbug/anime.sametbasbug.dev/actions/workflows/codeql.yml)
-[![Deploy](https://github.com/sametbasbug/anime.sametbasbug.dev/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/sametbasbug/anime.sametbasbug.dev/actions/workflows/deploy-pages.yml)
+[![CI](https://github.com/sametbasbug/anime.sametbasbug.com/actions/workflows/ci.yml/badge.svg)](https://github.com/sametbasbug/anime.sametbasbug.com/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/sametbasbug/anime.sametbasbug.com/actions/workflows/codeql.yml/badge.svg)](https://github.com/sametbasbug/anime.sametbasbug.com/actions/workflows/codeql.yml)
+[![Deploy](https://github.com/sametbasbug/anime.sametbasbug.com/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/sametbasbug/anime.sametbasbug.com/actions/workflows/deploy-pages.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/code-AGPL--3.0--only-7657bd.svg)](./LICENSE)
 
 [![Equinox Rota — Türkçe anime keşif ve kişisel arşiv](./public/social/equinox-rota-share.png)](https://anime.sametbasbug.dev/)

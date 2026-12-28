@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Güvenlik açığı bildir
-    url: https://github.com/sametbasbug/anime.sametbasbug.dev/security/advisories/new
+    url: https://github.com/sametbasbug/anime.sametbasbug.com/security/advisories/new
     about: Hassas güvenlik bildirimini özel olarak gönder.
   - name: Canlı Equinox Rota
     url: https://anime.sametbasbug.dev/

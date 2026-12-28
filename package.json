@@ -9,10 +9,10 @@
   "homepage": "https://anime.sametbasbug.dev/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sametbasbug/anime.sametbasbug.dev.git"
+    "url": "git+https://github.com/sametbasbug/anime.sametbasbug.com.git"
   },
   "bugs": {
-    "url": "https://github.com/sametbasbug/anime.sametbasbug.dev/issues"
+    "url": "https://github.com/sametbasbug/anime.sametbasbug.com/issues"
   },
   "engines": {
     "node": ">=26.0.0",
