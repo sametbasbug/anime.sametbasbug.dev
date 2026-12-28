@@ -7,7 +7,7 @@ Katkılar; ürün sınırına, veri lisanslarına ve Rota'nın görsel diline uy
 Gereksinimler: Node.js 26 veya üzeri ve npm 10 veya üzeri.
 
 ```bash
-git clone https://github.com/sametbasbug/anime.sametbasbug.dev.git
+git clone https://github.com/sametbasbug/anime.sametbasbug.com.git
 cd anime.sametbasbug.dev
 npm ci
 cp .env.example .env
