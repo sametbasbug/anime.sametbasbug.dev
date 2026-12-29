@@ -49,12 +49,14 @@ import {
 import type { PersonalListEntry } from '../../../src/lib/personal-list.ts';
 import type { WatchJournalEntry } from '../../../src/lib/watch-journal.ts';
 
-const ORBIT_ISSUER = Deno.env.get('ORBIT_ISSUER') ?? 'https://orbit.sametbasbug.dev';
+// Both domains belong to the same Orbit deployment and client registry. Accept
+// only these exact issuers during cutover; never discover an issuer from input.
+const ORBIT_ISSUERS = ['https://orbit.sametbasbug.com', 'https://orbit.sametbasbug.dev'] as const;
 const ORBIT_AUDIENCE = Deno.env.get('ORBIT_AUDIENCE') ?? 'orbit-equinox-rota';
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const CATALOGUE_URL = Deno.env.get('ROTA_CATALOGUE_URL')
-  ?? 'https://anime.sametbasbug.dev/data/catalogue.json';
+  ?? 'https://anime.sametbasbug.com/data/catalogue.json';
 
 const DURUMLAR = new Set(['WATCHING', 'COMPLETED', 'PLANNED', 'DROPPED']);
 const CATALOGUE_CACHE_MS = 5 * 60 * 1_000;
@@ -959,7 +961,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
 
   const verified = await verifyOrbitActionToken(
     authorization.slice(7).trim(),
-    ORBIT_ISSUER,
+    ORBIT_ISSUERS,
     ORBIT_AUDIENCE,
   );
   if (!verified.ok) return hata(verified.status, verified.error);

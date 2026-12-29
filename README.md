@@ -7,11 +7,11 @@
 [![Deploy](https://github.com/sametbasbug/anime.sametbasbug.com/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/sametbasbug/anime.sametbasbug.com/actions/workflows/deploy-pages.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/code-AGPL--3.0--only-7657bd.svg)](./LICENSE)
 
-[![Equinox Rota — Türkçe anime keşif ve kişisel arşiv](./public/social/equinox-rota-share.png)](https://anime.sametbasbug.dev/)
+[![Equinox Rota — Türkçe anime keşif ve kişisel arşiv](./public/social/equinox-rota-share.png)](https://anime.sametbasbug.com/)
 
 Equinox Rota, Türkçe anime keşfi, takibi ve kişisel arşivi için local-first bir web ürünüdür. 7.500 yapımlık aranabilir katalog; açıklanabilir kişisel öneriler, kişisel raflar, istatistikler, taşınabilir yedekler, paylaşılabilir profiller ve spoiler kontrollü topluluk incelemeleriyle birlikte çalışır. Video barındırmaz, korsan yayın bağlantısı sunmaz ve izinsiz veri toplamaz.
 
-**Canlı soft alpha:** [anime.sametbasbug.dev](https://anime.sametbasbug.dev/)
+**Canlı soft alpha:** [anime.sametbasbug.com](https://anime.sametbasbug.com/)
 
 ## Bugünkü durum
 

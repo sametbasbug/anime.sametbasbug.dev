@@ -342,7 +342,7 @@ export default function AccountExperience({ dataVersion }: Props) {
         <div className="account-settings__heading"><span aria-hidden="true">♡</span><div><p>PAYLAŞIM AYARLARI</p><h3>Köşenin görünürlüğü</h3></div></div>
         <div className="account-orbit-identity">
           <div><span>GÖRÜNEN AD · ORBIT'TEN GELİR</span><strong>{displayName}</strong><small>Adını değiştirmek için Orbit hesap merkezini kullan.</small></div>
-          <a href="https://orbit.sametbasbug.dev/dashboard#account">Orbit'i aç <span aria-hidden="true">↗</span></a>
+          <a href="https://orbit.sametbasbug.com/dashboard#account">Orbit'i aç <span aria-hidden="true">↗</span></a>
         </div>
         <fieldset>
           <legend>Liste görünürlüğü</legend>

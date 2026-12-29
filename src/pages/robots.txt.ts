@@ -6,7 +6,7 @@ export const prerender = true;
  * içindeki `site` değerinden geliyor ve elle yazılan ikinci bir kopya
  * bırakmıyor. */
 export const GET: APIRoute = ({ site }) => {
-  const origin = site ?? new URL("https://anime.sametbasbug.dev");
+  const origin = site ?? new URL("https://anime.sametbasbug.com");
   const body = [
     "User-agent: *",
     "Allow: /",

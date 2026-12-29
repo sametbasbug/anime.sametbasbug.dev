@@ -23,7 +23,7 @@ const {
 /* Origin tek kaynaktan: `astro.config.mjs` içindeki `site`. Elle yazılan
  * ikinci bir kopya, biri değişip diğeri kalınca kanonik adresi sessizce
  * yanlışa çevirirdi. */
-const origin = Astro.site ?? new URL("https://anime.sametbasbug.dev");
+const origin = Astro.site ?? new URL("https://anime.sametbasbug.com");
 const canonicalUrl = new URL(Astro.url.pathname, origin);
 const socialImageUrl = new URL(image, origin);
 const route = Astro.url.pathname.split("/").filter(Boolean)[0] || "ana";
