@@ -7,7 +7,7 @@ Bu dosya, yeni bir çalışma oturumunda başlanacak kanonik durum özetidir. Ay
 ## Kilitli kararlar
 
 - Kalıcı proje adı: **Equinox Rota**; site imzası: **Rota by Equinox**.
-- Yayın domain'i: **`anime.sametbasbug.dev`**.
+- Hedef yayın alanı: **`anime.sametbasbug.com`**. Önceki alan ve kabul sırası: [alan adı geçişi](DOMAIN_MIGRATION.md).
 - Statik yayın hedefi: **GitHub Pages**.
 - GitHub deposu: **public**.
 - Kanonik GitHub deposu: **`sametbasbug/anime.sametbasbug.com`**.
@@ -15,7 +15,7 @@ Bu dosya, yeni bir çalışma oturumunda başlanacak kanonik durum özetidir. Ay
 - Korunan içerik ve marka katmanının hak sahibi: **Samet Başbuğ**.
 - Uygulama: Astro 7 + React 19 + strict TypeScript; statik katalog ve editoryal içerik.
 - Hesap altyapısı: Supabase Auth + Postgres + sahip-kullanıcı RLS.
-- Giriş yöntemi: **Equinox Orbit** (Supabase'de `custom:orbit` OIDC sağlayıcısı, issuer `https://orbit.sametbasbug.dev`, PKCE). Google, Discord, e-posta/parola ve magic-link sunulmaz — Google sağlayıcısı Supabase'de de kapatıldı. Hesapsız local-first kullanım korunur. Tam yapılandırma: `docs/ACCOUNT_ARCHITECTURE.md`.
+- Giriş yöntemi: **Equinox Orbit** (Supabase'de `custom:orbit` OIDC sağlayıcısı, PKCE ve kayıtlı Orbit issuer'ı). Google, Discord, e-posta/parola ve magic-link sunulmaz — Google sağlayıcısı Supabase'de de kapatıldı. Hesapsız local-first kullanım korunur. Temel yapılandırma: [hesap mimarisi](ACCOUNT_ARCHITECTURE.md); geçişteki eski ve yeni issuer: [alan adı geçişi](DOMAIN_MIGRATION.md).
 - Kişisel liste: local-first, geriye uyumlu v2 kayıt ve silme tombstone'ları.
 - **Ajan erişimi (23 Ağustos 2026, canlı).** Kullanıcı, Orbit panelindeki
   "Bağlı siteler" kartından Rota'yı ajanına açabilir; ajan o hesapta

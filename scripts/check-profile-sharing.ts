@@ -5,7 +5,7 @@ import { buildShareUrl, isShareToken, normalizeSharedProfile } from "../src/lib/
 const token = "24c1c9ac-42b1-4d04-8a41-1db07d08f7f8";
 assert.equal(isShareToken(token), true);
 assert.equal(isShareToken("not-a-token"), false);
-assert.equal(buildShareUrl("https://anime.sametbasbug.dev", token), `https://anime.sametbasbug.dev/paylas?rota=${token}`);
+assert.equal(buildShareUrl("https://anime.sametbasbug.com", token), `https://anime.sametbasbug.com/paylas?rota=${token}`);
 
 const normalized = normalizeSharedProfile({
   display_name: "  Nyx  ",

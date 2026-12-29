@@ -6,7 +6,7 @@ import sitemap from "@astrojs/sitemap";
  * artık tek bir yerden geliyor. Önceden origin `BaseLayout.astro` içinde elle
  * yazılıydı ve derleme bunun doğru olduğunu hiçbir yerde kontrol etmiyordu. */
 export default defineConfig({
-  site: "https://anime.sametbasbug.dev",
+  site: "https://anime.sametbasbug.com",
   integrations: [
     react(),
     sitemap({

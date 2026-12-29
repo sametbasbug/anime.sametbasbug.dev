@@ -43,29 +43,31 @@ function base64UrlToBytes(value: string): Uint8Array<ArrayBuffer> {
 
 /* JWKS önbelleği. Orbit anahtarını döndürdüğünde bilinmeyen bir `kid` gelir ve
  * o an önbellek ZORLA tazelenir — döndürmenin kesintiye yol açmaması için. */
-let cachedKeys: { keys: Jwk[]; fetchedAt: number } | null = null;
+const keyCache = new Map<string, { keys: Jwk[]; fetchedAt: number }>();
 const JWKS_TTL_MS = 600_000;
 
 async function loadKeys(issuer: string, force: boolean): Promise<Jwk[]> {
   const now = Date.now();
+  const cachedKeys = keyCache.get(issuer);
   if (!force && cachedKeys && now - cachedKeys.fetchedAt < JWKS_TTL_MS) return cachedKeys.keys;
 
-  const discovery = await fetch(`${issuer}/.well-known/openid-configuration`);
+  const discovery = await fetch(`${issuer}/.well-known/openid-configuration`, { redirect: 'error' });
   if (!discovery.ok) throw new Error('orbit_discovery_unavailable');
-  const document = await discovery.json() as { jwks_uri?: string };
-  if (typeof document.jwks_uri !== 'string') throw new Error('orbit_discovery_invalid');
+  const document = await discovery.json() as { issuer?: string; jwks_uri?: string };
+  if (document.issuer !== issuer || typeof document.jwks_uri !== 'string'
+    || new URL(document.jwks_uri).origin !== issuer) throw new Error('orbit_discovery_invalid');
 
-  const jwks = await fetch(document.jwks_uri);
+  const jwks = await fetch(document.jwks_uri, { redirect: 'error' });
   if (!jwks.ok) throw new Error('orbit_jwks_unavailable');
   const parsed = await jwks.json() as { keys?: Jwk[] };
   const keys = Array.isArray(parsed.keys) ? parsed.keys : [];
-  cachedKeys = { keys, fetchedAt: now };
+  keyCache.set(issuer, { keys, fetchedAt: now });
   return keys;
 }
 
 export async function verifyOrbitActionToken(
   token: string,
-  issuer: string,
+  trustedIssuers: string | readonly string[],
   audience: string,
 ): Promise<OrbitVerifyResult> {
   const parts = token.split('.');
@@ -85,6 +87,12 @@ export async function verifyOrbitActionToken(
    * demek olurdu — JWT'nin en eski tuzağı. */
   if (header.alg !== 'ES256') return { ok: false, status: 401, error: 'beklenen imza ES256' };
   if (typeof header.kid !== 'string') return { ok: false, status: 401, error: 'token kid taşımıyor' };
+
+  // Select only a preconfigured issuer. The verified payload below is the
+  // *same* byte sequence that was used for this untrusted routing hint.
+  const allowlist = typeof trustedIssuers === 'string' ? [trustedIssuers] : trustedIssuers;
+  const issuer = allowlist.find((value) => value === payload.iss);
+  if (!issuer) return { ok: false, status: 401, error: 'belge başka bir sağlayıcıdan' };
 
   let keys: Jwk[];
   try {

@@ -31,7 +31,7 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = (async (url: string | URL | Request) => {
   const target = String(url);
   if (target.endsWith('/.well-known/openid-configuration')) {
-    return new Response(JSON.stringify({ jwks_uri: `${ISSUER}/jwks` }), { status: 200 });
+    return new Response(JSON.stringify({ issuer: new URL(target).origin, jwks_uri: `${new URL(target).origin}/jwks` }), { status: 200 });
   }
   if (target.endsWith('/jwks')) {
     return new Response(JSON.stringify({ keys: published }), { status: 200 });
@@ -127,6 +127,21 @@ check('kimlik belgesi eylem yerine geçemiyor',
 check('işlemsiz belge reddediliyor',
   outcome(await verifyOrbitActionToken(await mint(key, { operation: '' }), ISSUER, AUDIENCE)),
   '401 belge işlem taşımıyor');
+
+const SECOND = 'https://orbit-new.example.test';
+const migrationIssuers = [ISSUER, SECOND];
+{
+  // Separate keys with the same kid detect accidental cross-issuer cache reuse.
+  const second = await makeKey('k1');
+  published = [second.jwk];
+  check('ikinci güvenilir sağlayıcı kendi anahtarıyla',
+    outcome(await verifyOrbitActionToken(await mint(second, { iss: SECOND }), migrationIssuers, AUDIENCE)),
+    'ok sub=pairwise-abc op=rota.listeyeEkle');
+  check('ilk sağlayıcının anahtarı ayrı önbellekte',
+    outcome(await verifyOrbitActionToken(await mint(key), migrationIssuers, AUDIENCE)),
+    'ok sub=pairwise-abc op=rota.listeyeEkle');
+  published = [key.jwk];
+}
 
 console.log('\n── anahtar değişimi ──');
 {

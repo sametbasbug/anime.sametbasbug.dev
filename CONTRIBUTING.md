@@ -8,7 +8,7 @@ Gereksinimler: Node.js 26 veya üzeri ve npm 10 veya üzeri.
 
 ```bash
 git clone https://github.com/sametbasbug/anime.sametbasbug.com.git
-cd anime.sametbasbug.dev
+cd anime.sametbasbug.com
 npm ci
 cp .env.example .env
 npm run dev

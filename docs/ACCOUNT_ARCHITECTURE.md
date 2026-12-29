@@ -128,6 +128,8 @@ Migration dosyaları:
 
 ## Orbit ile giriş
 
+Canlı alan adı değişikliğindeki iki origin, PKCE dönüşleri ve issuer sırası için [alan adı geçişine](DOMAIN_MIGRATION.md) bak. Aşağıdaki üretim ölçümleri ilk kurulumu belgeler.
+
 - Supabase sağlayıcısı: **Custom / OIDC**, tanımlayıcı `custom:orbit`, görünen ad
   `Orbit`. SDK'da adı birebir `custom:orbit` yazılmak zorunda.
 - Issuer: `https://orbit.sametbasbug.dev`. Discovery URL alanı **bilerek boş** —
